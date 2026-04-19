@@ -1,23 +1,14 @@
 ---
 title: "Student Spending Behavior: Predicting Financial Outcomes Using Machine Learning"
-listing:
-  contents: posts
-  sort: "date desc"
-  type: default
-  categories: true
-  sort-ui: false
-  filter-ui: false
-page-layout: full
-title-block-banner: true
+author: Soham Shankar Mandal
+date: April 17, 2026
+format: html
+editor: visual
 ---
 
+# ![](images/clipboard-4139443692.jpeg)
+
 # Project Overview
-
-## Project Name
-
-**Student Spending Behavior: Predicting Financial Outcomes Using Machine Learning**
-
-*A machine learning case study by* **Soham Shankar Mandal**
 
 ## Core Motivation & Objective
 
@@ -65,7 +56,7 @@ library(corrplot)         # correlation matrix visualization
 ## 2. Loading the Dataset
 
 ```{r}
-student_df <- read_csv("C:/Users/Soham Shankar Mandal/Desktop/machine learning - Sem  4/A3_moneyball_student_spending_Soham/A3_dataset__moneyball_student_spending.csv")
+student_df <- read_csv("C:/Users/Soham Shankar Mandal/Desktop/machine learning - Sem  4/A3_moneyball_student_spending_Soham/Machine Learning Project/posts/A3_dataset__moneyball_student_spending.csv")
 ```
 
 ## 3. Initial Data Inspection
@@ -935,4 +926,3 @@ The variable importance plot reveals the single most important finding of this p
 Student Spending Behavior Survey, primary survey data collected via Google Forms, April 2026. 150 responses across student communities at Srishti Manipal Institute and other institutions.
 
 [View the Survey Response Spreadsheet →](https://docs.google.com/spreadsheets/d/1cHULxngeoIaMRJVolml95tHZ8d_YLqj_/edit?usp=sharing&ouid=103313389527284628400&rtpof=true&sd=true)
-
