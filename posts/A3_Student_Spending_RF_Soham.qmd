@@ -107,7 +107,7 @@ naniar::miss_var_summary(student_df)
 The dataset contains **150 observations**, **26 variables** and **8 NA values**, all derived from a primary student spending survey. Binary variables are encoded as 1 = Yes, 0 = No. Ordinal spending variables are stored as range strings and will be converted to numeric midpoints during feature engineering.
 
 | Variable | Type | Role | Description |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | `Hosteler` | Binary (0/1) | Model 1 Response (Y) | Whether the student lives in a hostel. 1 = Yes, 0 = No (non hosteler). |
 | `Monthly_Allowance` | Categorical (range) | Predictor (X) | Monthly allowance bracket. |
 | `Extra_Income` | Binary (0/1) | Predictor (X) | Has income beyond allowance. |
