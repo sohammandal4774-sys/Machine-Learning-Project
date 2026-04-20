@@ -1134,11 +1134,11 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 </section>
 <section id="data-cleaning-munging-and-feature-engineering" class="level1">
 <h1>5. Data Cleaning, Munging and Feature Engineering</h1>
-<section id="a.-handle-missing-values" class="level2">
-<h2 class="anchored" data-anchor-id="a.-handle-missing-values">5a. Handle Missing Values</h2>
+<section id="a.-handling-missing-values" class="level2">
+<h2 class="anchored" data-anchor-id="a.-handling-missing-values">5a. Handling Missing Values</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># There are 8 NAs spread across a few columns.</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co"># na.roughfix() imputes median for numeric and mode for factors; this preserves all 150 rows rather than dropping them.</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co"># na.roughfix() will impute median for numeric and mode for factors; this preserves all 150 rows rather than dropping them.</span></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>student_df <span class="ot">&lt;-</span> student_df <span class="sc">%&gt;%</span></span>
 <span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.character), as.factor)) <span class="co"># Converts all character columns to factors in a single step.</span></span>
@@ -1164,10 +1164,10 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 </div>
 </div>
 </section>
-<section id="b.-convert-response-variables-to-factors" class="level2">
-<h2 class="anchored" data-anchor-id="b.-convert-response-variables-to-factors">5b. Convert Response Variables to Factors</h2>
+<section id="b.-converting-response-variables-to-factors" class="level2">
+<h2 class="anchored" data-anchor-id="b.-converting-response-variables-to-factors">5b. Converting Response Variables to Factors</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hosteler and Ran_Out_of_Money must be factors for classification.</span></span>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hosteler and Ran_Out_of_Money are be factors for classification.</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>student_df<span class="sc">$</span>Hosteler <span class="ot">&lt;-</span> <span class="fu">factor</span>(student_df<span class="sc">$</span>Hosteler,</span>
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>                               <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
@@ -1199,7 +1199,7 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 <h2 class="anchored" data-anchor-id="c.-feature-engineering">5c. Feature Engineering</h2>
 <p>The survey asked two spending questions as ordinal ranges. We convert each to a numeric midpoint, then divide to get the proportion of budget spent in week 1.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Convert Spend_Week1 range to numeric midpoint</span></span>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Converting Spend_Week1 range to numeric midpoint</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>student_df<span class="sc">$</span>week1_midpoint <span class="ot">&lt;-</span> <span class="fu">case_when</span>(</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  student_df<span class="sc">$</span>Spend_Week1 <span class="sc">==</span> <span class="st">"Below \u20b91,000"</span>         <span class="sc">~</span> <span class="dv">500</span>,</span>
 <span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  student_df<span class="sc">$</span>Spend_Week1 <span class="sc">==</span> <span class="st">"\u20b91,000 to \u20b92,500"</span> <span class="sc">~</span> <span class="dv">1750</span>,</span>
@@ -1212,7 +1212,7 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 <span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a><span class="co"># "\u20b9" is the Unicode code for the INR symbol: "₹"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Convert Total_Spend_LastMonth range to numeric midpoint</span></span>
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Converting Total_Spend_LastMonth range to numeric midpoint</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>student_df<span class="sc">$</span>total_midpoint <span class="ot">&lt;-</span> <span class="fu">case_when</span>(</span>
 <span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  student_df<span class="sc">$</span>Total_Spend_LastMonth <span class="sc">==</span> <span class="st">"Below \u20b93,000"</span>         <span class="sc">~</span> <span class="dv">1500</span>,</span>
@@ -1226,7 +1226,7 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 <span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a><span class="co"># "\u20b9" is the Unicode code for the INR symbol: "₹"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3: Engineer week1_proportion = week1_midpoint / total_midpoint</span></span>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3: Engineering week1_proportion = week1_midpoint / total_midpoint</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>student_df<span class="sc">$</span>week1_proportion <span class="ot">&lt;-</span> student_df<span class="sc">$</span>week1_midpoint <span class="sc">/</span> student_df<span class="sc">$</span>total_midpoint</span>
 <span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1240,10 +1240,10 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
  0.0625  0.1400  0.3000  0.3256  0.3889  2.5000 </code></pre>
 </div>
 </div>
-<p>This produces a value between 0 and 1 representing the fraction of a student’s monthly budget consumed in the first week. A student who spent INR 1,750 in week 1 out of INR 8,000 total has a week1_proportion of 0.22 (22% gone by week 1). A student who spent INR 10,000 out of INR 18,000 has 0.56, meaning over half their budget is gone by week 1.</p>
+<p>This produces a value between 0 and 1 representing the fraction of a student’s monthly budget consumed in the first week. A student who spent INR 1,750 in week 1 out of INR 8,000 total has a <em>week1_proportion</em> of 0.22 (22% gone by week 1). A student who spent INR 10,000 out of INR 18,000 has 0.56, meaning over half their budget is gone by week 1.</p>
 </section>
 <section id="d.-encoding-monthly_allowance-to-numeric" class="level2">
-<h2 class="anchored" data-anchor-id="d.-encoding-monthly_allowance-to-numeric">5d. Encoding Monthly_Allowance to Numeric</h2>
+<h2 class="anchored" data-anchor-id="d.-encoding-monthly_allowance-to-numeric">5d. Encoding <em>Monthly_Allowance</em> to Numeric</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Converting Monthly_Allowance to numeric midpoint</span></span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1256,13 +1256,14 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 <span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop original range columns (replaced by numeric midpoints) and week1_midpoint (intermediate step).</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="co"># total_midpoint is retained as a predictor; it represents total monthly spending as a numeric value.</span></span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>student_df <span class="ot">&lt;-</span> student_df <span class="sc">%&gt;%</span></span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Monthly_Allowance, <span class="sc">-</span>Spend_Week1, <span class="sc">-</span>Total_Spend_LastMonth, <span class="sc">-</span>week1_midpoint)</span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(student_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dropping original range columns (replaced by numeric midpoints) and week1_midpoint (intermediate step).</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="co"># total_midpoint is retained as a predictor; it represents total monthly spending as a numeric value.</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>student_df <span class="ot">&lt;-</span> student_df <span class="sc">%&gt;%</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Monthly_Allowance, <span class="sc">-</span>Spend_Week1, <span class="sc">-</span>Total_Spend_LastMonth, <span class="sc">-</span>week1_midpoint)</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(student_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 150  26</code></pre>
 </div>

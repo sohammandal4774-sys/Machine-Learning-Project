@@ -137,11 +137,11 @@ The dataset contains **150 observations**, **26 variables** and **8 NA values**,
 
 # 5. Data Cleaning, Munging and Feature Engineering
 
-## 5a. Handle Missing Values
+## 5a. Handling Missing Values
 
 ```{r}
 # There are 8 NAs spread across a few columns.
-# na.roughfix() imputes median for numeric and mode for factors; this preserves all 150 rows rather than dropping them.
+# na.roughfix() will impute median for numeric and mode for factors; this preserves all 150 rows rather than dropping them.
 
 student_df <- student_df %>%
   mutate(across(where(is.character), as.factor)) # Converts all character columns to factors in a single step.
@@ -219,7 +219,7 @@ summary(student_df$week1_proportion)
 
 This produces a value between 0 and 1 representing the fraction of a student's monthly budget consumed in the first week. A student who spent INR 1,750 in week 1 out of INR 8,000 total has a *week1_proportion* of 0.22 (22% gone by week 1). A student who spent INR 10,000 out of INR 18,000 has 0.56, meaning over half their budget is gone by week 1.
 
-## 5d. Encoding Monthly_Allowance to Numeric
+## 5d. Encoding *Monthly_Allowance* to Numeric
 
 ```{r}
 # Converting Monthly_Allowance to numeric midpoint
