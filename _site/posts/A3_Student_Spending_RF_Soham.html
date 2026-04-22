@@ -196,21 +196,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="core-motivation-objective">Core Motivation &amp; Objective</h2>
 <p>Students frequently face financial stress, including running out of money mid-month, overspending early in the month, or struggling to distinguish between essential and impulsive expenditure. This project seeks to understand and model these behavioral patterns using machine learning, with the goal of identifying which spending habits most strongly predict financial distress.</p>
 <p>The dataset was collected through a primary survey distributed to students across institutions (150 responses), capturing 26 variables related to spending habits, allowance ranges, budgeting behavior, lifestyle choices, and payment patterns.</p>
-<p><strong>This analysis compares Logistic Regression and Random Forest</strong> across two classification problems to tackle the following predictions:</p>
+<p><strong>This analysis compares <em>Logistic Regression</em> and <em>Random Forest</em></strong> across two classification problems to tackle the following predictions:</p>
 <ol type="a">
-<li><strong>Model 1: Hosteler Classification:</strong> Can we predict whether a student is a hosteler or non-hosteler based on their spending behavior and lifestyle patterns? Logistic Regression and Random Forest are compared using 5-Fold Stratified Repeated CV, and the better model is selected.</li>
-<li><strong>Model 2: Ran Out Classification:</strong> Can we predict whether a student will run out of money by month-end, using a newly engineered feature <em>(week1_proportion</em>, the proportion of monthly budget spent in the first week)? Again, Logistic Regression and Random Forest are compared.</li>
+<li><strong>Model 1: Hosteler Classification:</strong> Can we predict whether a student is a hosteler or non-hosteler based on their spending behavior and lifestyle patterns? <em>Logistic Regression</em> and <em>Random Forest</em> are compared using <em>5-Fold Stratified Repeated,</em> and the better model is selected.</li>
+<li><strong>Model 2: Ran Out Classification:</strong> Can we predict whether a student will run out of money by month-end, using a newly engineered feature (<code>week1_proportion</code>, the proportion of monthly budget spent in the first week)? Again, <em>Logistic Regression</em> and <em>Random Forest</em> are compared.</li>
 </ol>
 <p><strong>Workflow:</strong></p>
 <ol type="1">
-<li>Loading, cleaning, and munging the data</li>
-<li>Engineering the week1_proportion feature from two existing survey columns</li>
-<li>Splitting 70/30 into Train and Test sets; the test set goes into a vault</li>
-<li>Conducting all Exploratory Data Analysis (EDA) strictly on the training set to prevent data leakage</li>
-<li>Running 5-Fold Stratified Repeated CV on the training set for model selection and hyperparameter tuning</li>
+<li><em>Loading</em>, <em>cleaning</em>, and <em>munging</em> the data</li>
+<li>Engineering the <code>week1_proportion</code> feature from two existing survey columns</li>
+<li>Splitting <em>70/30</em> into <em>Train</em> and <em>Test</em> sets; the test set goes into a vault</li>
+<li>Conducting all <em>Exploratory Data Analysis (EDA)</em> strictly on the <em>training set</em> to prevent data leakage</li>
+<li>Running <em>5-Fold Stratified Repeated Cross Validation</em> on the training set for model selection and hyperparameter tuning</li>
 <li>Evaluating both final models on the held-out test set</li>
 </ol>
-<p><strong>Dataset Source:</strong> Primary survey data collected via Google Forms, April 2026. 150 responses across student communities at Srishti Manipal Institute and other institutions.</p>
+<p><strong>Dataset Source:</strong> Primary survey data collected via Google Forms, April 2026. 150 responses across student communities at <em>Srishti Manipal Institute of Art, Design and Technology</em> and other institutions.</p>
 </section>
 <section id="setting-up-r-packages" class="level2">
 <h2 class="anchored" data-anchor-id="setting-up-r-packages">1. Setting up R Packages</h2>
@@ -1167,7 +1167,7 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 <section id="b.-converting-response-variables-to-factors" class="level2">
 <h2 class="anchored" data-anchor-id="b.-converting-response-variables-to-factors">5b. Converting Response Variables to Factors</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hosteler and Ran_Out_of_Money are be factors for classification.</span></span>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hosteler and Ran_Out_of_Money are factors for classification.</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>student_df<span class="sc">$</span>Hosteler <span class="ot">&lt;-</span> <span class="fu">factor</span>(student_df<span class="sc">$</span>Hosteler,</span>
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>                               <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
@@ -1193,7 +1193,7 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 </div>
 </div>
 <p><strong>Note:</strong></p>
-<p><code>Hosteler</code> and <code>Ran_Out_of_Money</code> are stored as 0/1 in the CSV. Since they are response variables, <code>caret</code> internally generates class probability columns using their factor levels as column names, and 0/1 are not valid R variable names. The code above converts these columns to labeled factors (“Yes”/“No”) to avoid this error.</p>
+<p><code>Hosteler</code> and <code>Ran_Out_of_Money</code> are stored as 0/1 in the CSV file. Since they are response variables, <code>caret</code> internally generates class probability columns using their factor levels as column names, and 0/1 are not valid R variable names. The code above converts these columns to labeled factors (“Yes”/“No”) to avoid this error.</p>
 </section>
 <section id="c.-feature-engineering" class="level2">
 <h2 class="anchored" data-anchor-id="c.-feature-engineering">5c. Feature Engineering</h2>
@@ -1240,7 +1240,7 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
  0.0625  0.1400  0.3000  0.3256  0.3889  2.5000 </code></pre>
 </div>
 </div>
-<p>This produces a value between 0 and 1 representing the fraction of a student’s monthly budget consumed in the first week. A student who spent INR 1,750 in week 1 out of INR 8,000 total has a <em>week1_proportion</em> of 0.22 (22% gone by week 1). A student who spent INR 10,000 out of INR 18,000 has 0.56, meaning over half their budget is gone by week 1.</p>
+<p>This produces a value between 0 and 1 representing the fraction of a student’s monthly budget consumed in the first week. A student who spent INR 1,750 in week 1 out of INR 8,000 total has a <code>week1_proportion</code> of <em>0.22</em> (<em>22%</em> gone by week 1). A student who spent INR 10,000 out of INR 18,000 has <em>0.56</em>, meaning over half their budget is gone by week 1.</p>
 </section>
 <section id="d.-encoding-monthly_allowance-to-numeric" class="level2">
 <h2 class="anchored" data-anchor-id="d.-encoding-monthly_allowance-to-numeric">5d. Encoding <em>Monthly_Allowance</em> to Numeric</h2>
@@ -1440,7 +1440,7 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 <section id="b.-distribution-plots-histograms" class="level2">
 <h2 class="anchored" data-anchor-id="b.-distribution-plots-histograms">7b. Distribution Plots (Histograms)</h2>
 <section id="i.-week1_proportion" class="level3">
-<h3 class="anchored" data-anchor-id="i.-week1_proportion">i. week1_proportion</h3>
+<h3 class="anchored" data-anchor-id="i.-week1_proportion">i. <em>week1_proportion</em></h3>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gf_histogram</span>(<span class="sc">~</span>week1_proportion, <span class="at">data =</span> train_data <span class="sc">%&gt;%</span> <span class="fu">filter</span>(week1_proportion <span class="sc">&lt;=</span> <span class="dv">1</span>),</span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">bins =</span> <span class="dv">20</span>,</span>
@@ -1541,7 +1541,7 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 </div>
 </div>
 </div>
-<p>This plot relates to the core hypothesis of Model 2: students who ran out of money (Yes) show a slightly higher week1_proportion than those who did not (No), suggesting that early heavy spending is a contributing signal for financial distress. The difference is not dramatic, which is consistent with the later finding that <em>week1_proportion</em> works in combination with other variables rather than as a standalone predictor.</p>
+<p>This plot relates to the core hypothesis of Model 2: students who ran out of money (Yes) show a slightly higher <code>week1_proportion</code> than those who did not (No), suggesting that early heavy spending is a contributing signal for financial distress. The difference is not dramatic, which is consistent with the later finding that <code>week1_proportion</code> works in combination with other variables rather than as a standalone predictor.</p>
 </section>
 <section id="ii.-impulse-buying-by-ran-out-status" class="level3">
 <h3 class="anchored" data-anchor-id="ii.-impulse-buying-by-ran-out-status">ii. Impulse Buying by Ran Out Status</h3>
@@ -1617,7 +1617,7 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 </div>
 </div>
 </div>
-<p>The class distribution is nearly perfectly balanced (53 No / 51 Yes for Ran_Out_of_Money).</p>
+<p>The class distribution is nearly perfectly balanced (53 No / 51 Yes for <code>Ran_Out_of_Money</code>).</p>
 </section>
 <section id="iii.-transport-to-college-by-hosteler-status" class="level3">
 <h3 class="anchored" data-anchor-id="iii.-transport-to-college-by-hosteler-status">iii. Transport to College by Hosteler Status</h3>
@@ -1664,7 +1664,7 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 </section>
 <section id="model-1-hosteler-vs-non-hosteler-classification" class="level1">
 <h1>8. Model 1: Hosteler vs Non Hosteler Classification</h1>
-<p><strong>Goal:</strong> Predict whether a student is a hosteler (Yes) or Non Hosteler (No). We compare Logistic Regression against Random Forest using 5-Fold Stratified Repeated CV and select the better model.</p>
+<p><strong>Goal:</strong> Predicting whether a student is a hosteler (Yes) or Non Hosteler (No). We compare <em>Logistic Regression</em> against <em>Random Forest</em> using <em>5-Fold Stratified Repeated Cross Validation</em> and select the better model.</p>
 <section id="a.-preparing-data-for-model-1" class="level2">
 <h2 class="anchored" data-anchor-id="a.-preparing-data-for-model-1">8a. Preparing Data for Model 1</h2>
 <div class="cell">
@@ -1691,9 +1691,9 @@ $ UPI_Digital                 &lt;dbl&gt; 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
 </div>
 <p><strong>Note:</strong> <code>Ran_Out_of_Money</code> is excluded from Model 1 because it is the response variable of Model 2. Including it would give the model information it would not have in a real-world scenario, leading to artificially inflated accuracy.</p>
 </section>
-<section id="b.-5-fold-stratified-repeated-cv-model-selection" class="level2">
-<h2 class="anchored" data-anchor-id="b.-5-fold-stratified-repeated-cv-model-selection">8b. 5-Fold Stratified Repeated CV: Model Selection</h2>
-<p>We use Stratified Repeated K-Fold CV (K=5, repeated 3 times) to ensure each fold maintains class proportions and results are stable across multiple random splits.</p>
+<section id="b.-5-fold-stratified-repeated-cross-validation-model-selection" class="level2">
+<h2 class="anchored" data-anchor-id="b.-5-fold-stratified-repeated-cross-validation-model-selection">8b. 5-Fold Stratified Repeated Cross Validation : Model Selection</h2>
+<p>We will use <em>Stratified Repeated K-Fold Cross Validation (K=5, repeated 3 times)</em> to ensure each fold maintains class proportions and results are stable across multiple random splits.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">041126</span>)</span>
 <span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1812,17 +1812,23 @@ The final value used for the model was mtry = 9.</code></pre>
 <span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">CV_ROC =</span> <span class="fu">round</span>(<span class="fu">c</span>(</span>
 <span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">max</span>(logit_cv_1<span class="sc">$</span>results<span class="sc">$</span>ROC),</span>
 <span id="cb91-5"><a href="#cb91-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">max</span>(rf_cv_1<span class="sc">$</span>results<span class="sc">$</span>ROC)</span>
-<span id="cb91-6"><a href="#cb91-6" aria-hidden="true" tabindex="-1"></a>  ), <span class="dv">4</span>)</span>
+<span id="cb91-6"><a href="#cb91-6" aria-hidden="true" tabindex="-1"></a>  ), <span class="dv">2</span>)</span>
 <span id="cb91-7"><a href="#cb91-7" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb91-8"><a href="#cb91-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb91-9"><a href="#cb91-9" aria-hidden="true" tabindex="-1"></a>model_comparison_1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                Model CV_ROC
-1 Logistic Regression 0.7739
-2       Random Forest 0.8840</code></pre>
+1 Logistic Regression   0.77
+2       Random Forest   0.88</code></pre>
 </div>
 </div>
-<p>The model with the higher Cross Validation ROC is selected as the final model for Model 1.</p>
+</section>
+<section id="model-selection-metric-roc" class="level2">
+<h2 class="anchored" data-anchor-id="model-selection-metric-roc">Model Selection Metric: ROC</h2>
+<p><strong>ROC (Receiver Operating Characteristic):</strong> measures how well each model ranks <em>true positives</em> versus <em>false positives</em> across thresholds. It’s threshold-independent and fair for comparing <em>Logistic Regression</em> and <em>Random Forest.</em></p>
+<p><strong>True Positives (TP):</strong> Cases the model correctly predicted as positive (e.g., correctly identified a student as a hosteler or correctly flagged a student who ran out of money).</p>
+<p><strong>False Positives (FP):</strong> Cases the model incorrectly predicted as positive (e.g., predicted a non-hosteler as a hosteler, or flagged a student as running out of money when they did not).</p>
+<p><em>ROC</em> plots the <em>True Positive Rate</em> <em>(TP/ all actual positives)</em> against the <em>False Positive Rate</em> <em>(FP/ all actual negatives)</em> across all decision thresholds. A model that ranks true positives higher than false positives achieves a higher <em>ROC</em> curve. During <em>5-Fold Stratified Repeated Cross Validation</em>, <em>Random Forest</em> substantially outperformed <em>Logistic Regression</em> on <strong>ROC (0.88 vs 0.77)</strong>, leading to <em>Random Forest</em> selection as the final model for Model 1.</p>
 </section>
 <section id="d.-final-model-1-trained-on-full-training-set" class="level2">
 <h2 class="anchored" data-anchor-id="d.-final-model-1-trained-on-full-training-set">8d. Final Model 1: Trained on Full Training Set</h2>
@@ -1832,7 +1838,7 @@ The final value used for the model was mtry = 9.</code></pre>
 <span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a>rf_final_1 <span class="ot">&lt;-</span> <span class="fu">randomForest</span>(</span>
 <span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a>  Hosteler <span class="sc">~</span> .,</span>
 <span id="cb93-5"><a href="#cb93-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data       =</span> train_m1,</span>
-<span id="cb93-6"><a href="#cb93-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">mtry       =</span> <span class="dv">9</span>,        <span class="co"># CV selected mtry = 9 (ROC = 0.8840)</span></span>
+<span id="cb93-6"><a href="#cb93-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">mtry       =</span> <span class="dv">9</span>,        <span class="co"># CV selected mtry = 9 (ROC = 0.88)</span></span>
 <span id="cb93-7"><a href="#cb93-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">ntree      =</span> <span class="dv">500</span>,</span>
 <span id="cb93-8"><a href="#cb93-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">importance =</span> <span class="cn">TRUE</span></span>
 <span id="cb93-9"><a href="#cb93-9" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -1854,7 +1860,7 @@ Yes  6  50   0.1071429</code></pre>
 </div>
 </div>
 <p><strong>Note</strong></p>
-<p><strong>OOB Error:</strong> The OOB (Out-Of-Bag) error estimates real-world error rate by testing each tree on the ~1/3 of training rows it never saw during training, Random Forest’s built-in validation, no separate validation set required.</p>
+<p><strong>OOB Error:</strong> The <em>OOB (Out-Of-Bag)</em> error estimates real-world error rate by testing each tree on the ~1/3 of training rows it never saw during training, <em>Random Forest’s</em> built-in validation, no separate validation set required.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="fu">varImpPlot</span>(rf_final_1,</span>
 <span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">main  =</span> <span class="st">"Variable Importance: Model 1 (Hosteler Classification)"</span>,</span>
@@ -1869,7 +1875,7 @@ Yes  6  50   0.1071429</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="co"># n.var limits the display to top 10 variables; cex = 0.7 shrinks text so labels do not overlap.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p><em>Transport_to_College</em> is expected to rank highest here: Non hostelers spend on transport daily while hostelers do not.</p>
+<p><code>Transport_to_College</code> is expected to rank highest here: Non hostelers spend on transport daily while hostelers do not.</p>
 </section>
 <section id="e.-reduced-model-1-top-important-variables-only" class="level2">
 <h2 class="anchored" data-anchor-id="e.-reduced-model-1-top-important-variables-only">8e. Reduced Model 1: Top Important Variables Only</h2>
@@ -2038,14 +2044,14 @@ Actual    No   Yes
 </section>
 <section id="analysis-and-comparison-of-full-and-reduced-model-1-using-precision-and-recall" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-and-comparison-of-full-and-reduced-model-1-using-precision-and-recall">Analysis and Comparison of Full and Reduced Model 1, Using Precision and Recall</h2>
-<p><strong>Full Model:</strong> Recall of 0.70 means the model correctly identified 70% of actual hostelers, missing 30%. Precision of 0.84 means that of all students predicted as hostelers, 84% actually were hostelers: very few false alarms.</p>
-<p><strong>Reduced Model:</strong> Recall dropped to 0.65, meaning the reduced model misses more actual hostelers than the full model. Precision remained nearly identical at 0.83, offering no meaningful advantage over the full model.</p>
-<p><strong>Comparison:</strong> The full model is the stronger choice on both metrics. The reduced model catches fewer real hostelers (0.65 vs 0.70 recall) while offering virtually no precision gain (0.83 vs 0.84). Since recall is the more important metric here (missing a hosteler is more consequential than a false alarm), and the full model wins on recall without sacrificing precision, the full model is selected.</p>
+<p><strong>Full Model:</strong> Recall of <em>0.70</em> means the model correctly identified 70% of actual hostelers, missing <em>30%</em>. Precision of <em>0.84</em> means that of all students predicted as hostelers, <em>84%</em> actually were hostelers: very few false alarms.</p>
+<p><strong>Reduced Model:</strong> Recall dropped to <em>0.65</em>, meaning the reduced model misses more actual hostelers than the full model. Precision remained nearly identical at <em>0.83</em>, offering no meaningful advantage over the full model.</p>
+<p><strong>Comparison:</strong> The full model is the stronger choice on both metrics. The reduced model catches fewer real hostelers <em>(0.65 vs 0.70 recall)</em> while offering virtually no precision gain <em>(0.83 vs 0.84)</em>. Since recall is the more important metric here (missing a hosteler is more consequential than a false alarm), and the full model wins on recall without sacrificing precision, the full model is selected.</p>
 </section>
 </section>
 <section id="model-2-ran-out-of-money-classification" class="level1">
 <h1>9. Model 2: Ran Out of Money Classification</h1>
-<p><strong>Goal:</strong> Predict whether a student will run out of money (<code>Ran_Out_of_Money</code>), with week1_proportion as the key engineered feature. Logistic Regression and Random Forest are compared.</p>
+<p><strong>Goal:</strong> Predict whether a student will run out of money (<code>Ran_Out_of_Money</code>), with <code>week1_proportion</code> as the key engineered feature. <em>Logistic Regression</em> and <em>Random Forest</em> are compared.</p>
 <section id="a.-preparing-data-for-model-2" class="level2">
 <h2 class="anchored" data-anchor-id="a.-preparing-data-for-model-2">9a. Preparing Data for Model 2</h2>
 <div class="cell">
@@ -2078,8 +2084,8 @@ Actual    No   Yes
 </div>
 </div>
 </section>
-<section id="b.-5-fold-stratified-repeated-cv-model-selection-1" class="level2">
-<h2 class="anchored" data-anchor-id="b.-5-fold-stratified-repeated-cv-model-selection-1">9b. 5-Fold Stratified Repeated CV: Model Selection</h2>
+<section id="b.-5-fold-stratified-repeated-cross-validation-model-selection-1" class="level2">
+<h2 class="anchored" data-anchor-id="b.-5-fold-stratified-repeated-cross-validation-model-selection-1">9b. 5-Fold Stratified Repeated Cross Validation: Model Selection</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb117"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">041126</span>)</span>
 <span id="cb117-2"><a href="#cb117-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2195,7 +2201,10 @@ The final value used for the model was mtry = 5.</code></pre>
 2       Random Forest   0.80</code></pre>
 </div>
 </div>
-<p>The model with the higher CV ROC is selected as the final model for Model 2.</p>
+</section>
+<section id="model-selection" class="level2">
+<h2 class="anchored" data-anchor-id="model-selection">Model Selection</h2>
+<p>During <em>5-Fold Stratified Repeated Cross Validation</em>, <em>Random Forest</em> substantially outperformed <em>Logistic Regression</em> on <strong>ROC (0.80 vs 0.73)</strong>, leading to <em>Random Forest</em> selection as the final model.</p>
 </section>
 <section id="d.-final-model-2-trained-on-full-training-set" class="level2">
 <h2 class="anchored" data-anchor-id="d.-final-model-2-trained-on-full-training-set">9d. Final Model 2: Trained on Full Training Set</h2>
@@ -2205,7 +2214,7 @@ The final value used for the model was mtry = 5.</code></pre>
 <span id="cb126-3"><a href="#cb126-3" aria-hidden="true" tabindex="-1"></a>rf_final_2 <span class="ot">&lt;-</span> <span class="fu">randomForest</span>(</span>
 <span id="cb126-4"><a href="#cb126-4" aria-hidden="true" tabindex="-1"></a>  Ran_Out_of_Money <span class="sc">~</span> .,</span>
 <span id="cb126-5"><a href="#cb126-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data       =</span> train_m2,</span>
-<span id="cb126-6"><a href="#cb126-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">mtry       =</span> <span class="dv">5</span>,        <span class="co"># CV selected mtry = 5 (ROC = 0.8003)</span></span>
+<span id="cb126-6"><a href="#cb126-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">mtry       =</span> <span class="dv">5</span>,        <span class="co"># CV selected mtry = 5 (ROC = 0.80)</span></span>
 <span id="cb126-7"><a href="#cb126-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">ntree      =</span> <span class="dv">500</span>,</span>
 <span id="cb126-8"><a href="#cb126-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">importance =</span> <span class="cn">TRUE</span></span>
 <span id="cb126-9"><a href="#cb126-9" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -2226,8 +2235,6 @@ No  38  15   0.2830189
 Yes 16  35   0.3137255</code></pre>
 </div>
 </div>
-<p><strong>Note</strong></p>
-<p><strong>OOB Error:</strong> The OOB (Out-Of-Bag) error estimates real-world error rate by testing each tree on the ~1/3 of training rows it never saw during training, Random Forest’s built-in validation, no separate validation set required.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb128"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a><span class="fu">varImpPlot</span>(rf_final_2,</span>
 <span id="cb128-2"><a href="#cb128-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">main  =</span> <span class="st">"Variable Importance: Model 2 (Ran Out Classification)"</span>,</span>
@@ -2241,7 +2248,7 @@ Yes 16  35   0.3137255</code></pre>
 </div>
 </div>
 </div>
-<p>The key question from this importance plot: does week1_proportion rank among the top predictors? If it does, this validates the feature engineering hypothesis that front-loaded spending genuinely signals financial distress.</p>
+<p>The key question from this importance plot: does <code>week1_proportion</code> rank among the top predictors? If it does, this validates the feature engineering hypothesis that front-loaded spending genuinely signals financial distress.</p>
 </section>
 <section id="e.-reduced-model-2-top-important-variables-only" class="level2">
 <h2 class="anchored" data-anchor-id="e.-reduced-model-2-top-important-variables-only">9e. Reduced Model 2: Top Important Variables Only</h2>
@@ -2404,9 +2411,9 @@ Actual    No   Yes
 </section>
 <section id="analysis-and-comparison-of-full-and-reduced-model-2-using-precision-and-recall" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-and-comparison-of-full-and-reduced-model-2-using-precision-and-recall">Analysis and Comparison of Full and Reduced Model 2, Using Precision and Recall</h2>
-<p><strong>Full Model:</strong> The model correctly identified 78% of actual students who ran out of money (recall = 0.78), meaning 22% of at-risk students were missed. Precision of 0.72 indicates that when a student was flagged as likely to run out of money, the prediction was correct 72% of the time.</p>
-<p><strong>Reduced Model:</strong> Trimming down to the 7 most important variables substantially improved recall to 0.83, meaning the reduced model catches 83% of at-risk students, 5 percentage points more than the full model. Precision fell to 0.66, meaning slightly more false alarms, but the gain in recall more than compensates for this trade-off.</p>
-<p><strong>Comparison:</strong> The reduced model is the better choice for Model 2. Recall is the primary metric here, missing a student who will actually run out of money is more consequential than incorrectly flagging one who will not. The reduced model wins decisively on that basis (recall 0.83 vs 0.78), catching more at-risk students despite using fewer variables. The precision trade-off (0.72 → 0.66) is the acceptable cost.</p>
+<p><strong>Full Model:</strong> The model correctly identified <em>78%</em> of actual students who ran out of money (recall = <em>0.78</em>), meaning <em>22%</em> of at-risk students were missed. Precision of <em>0.72</em> indicates that when a student was flagged as likely to run out of money, the prediction was correct 72% of the time.</p>
+<p><strong>Reduced Model:</strong> Trimming down to the 7 most important variables substantially improved recall to <em>0.83</em>, meaning the reduced model catches <em>83%</em> of at-risk students, 5 percentage points more than the full model. Precision fell to <em>0.66</em>, meaning slightly more false alarms, but the gain in recall more than compensates for this trade-off.</p>
+<p><strong>Comparison:</strong> The reduced model is the better choice for Model 2. Recall is the primary metric here, missing a student who will actually run out of money is more consequential than incorrectly flagging one who will not. The reduced model wins decisively on that basis (recall <em>0.83 vs 0.78</em>), catching more at-risk students despite using fewer variables. The precision trade-off (<em>0.72 → 0.66</em>) is the acceptable cost.</p>
 </section>
 </section>
 <section id="results-analysis" class="level1">
@@ -2414,25 +2421,25 @@ Actual    No   Yes
 <section id="model-1-hosteler-classification" class="level2">
 <h2 class="anchored" data-anchor-id="model-1-hosteler-classification">Model 1: Hosteler Classification</h2>
 <p><strong>Discussion:</strong></p>
-<p>Random Forest outperformed Logistic Regression in CV and was selected as the final model. The full model (mtry = 9, ntree = 500) achieved an OOB error rate of 18.27%. The reduced model (mtry = 3, 6 variables) achieved an OOB error rate of 16.35%; a lower OOB, but at the cost of meaningfully worse recall on the test set.</p>
-<p>Looking at the row-wise prop.table on the test set, the full model correctly classified 86.96% of actual Non Hostelers (No) and 69.57% of actual hostelers (Yes). The reduced model correctly classified 86.96% of non hostelers and 65.22% of hostelers: the reduced model performed no better on non hostelers and noticeably worse on hostelers.</p>
+<p><em>Random Forest</em> outperformed <em>Logistic Regression</em> in <em>Cross Validation</em> and was selected as the final model. The full model (<code>mtry</code> = 9, <code>ntree</code> = 500) achieved an OOB error rate of <em>18.27%</em>. The reduced model (<code>mtry</code> = 3, 6 variables) achieved an OOB error rate of <em>16.35%</em>; a lower OOB, but at the cost of meaningfully worse recall on the test set.</p>
+<p>Looking at the row-wise prop.table on the test set, the full model correctly classified <em>86.96%</em> of actual Non Hostelers (No) and <em>69.57%</em> of actual hostelers (Yes). The reduced model correctly classified <em>86.96%</em> of non hostelers and <em>65.22%</em> of hostelers: the reduced model performed no better on non hostelers and noticeably worse on hostelers.</p>
 <p><strong>Precision and Recall:</strong></p>
-<p><strong>Full model:</strong> achieved <strong>precision = 0.84</strong> and <strong>recall = 0.70</strong>. When the model predicted “hosteler”, it was right 84% of the time; it caught 70% of actual hostelers, missing 30%.</p>
+<p><strong>Full model:</strong> achieved <strong>precision = 0.84</strong> and <strong>recall = 0.70</strong>. When the model predicted “hosteler”, it was right <em>84%</em> of the time; it caught <em>70%</em> of actual hostelers, missing <em>30%</em>.</p>
 <p><strong>Reduced model:</strong> achieved <strong>precision = 0.83</strong> and <strong>recall = 0.65</strong>. Both metrics declined relative to the full model; the reduced model catches fewer real hostelers and is marginally less precise.</p>
-<p><strong>The full model is the better choice for Model 1.</strong> Recall dropped from 0.70 to 0.65 in the reduced model, meaning more actual hostelers are missed. The OOB error is lower for the reduced model (16.35% vs 18.27%), but the test set recall is the more reliable indicator of real-world performance, and the full model wins on that metric.</p>
+<p><strong>The full model is the better choice for Model 1.</strong> Recall dropped from <em>0.70</em> to <em>0.65</em> in the reduced model, meaning more actual hostelers are missed. The <em>OOB</em> error is lower for the reduced model <em>(16.35% vs 18.27%)</em>, but the test set recall is the more reliable indicator of real-world performance, and the full model wins on that metric.</p>
 <p><strong>Critical Analysis:</strong></p>
-<p>The variable importance plot (MeanDecreaseAccuracy) shows Transport_to_College as the dominant predictor by a wide margin, which was expected: non hostelers almost universally spend on transport while hostelers do not. However, the second tier of predictors is more interesting. <code>allowance_midpoint</code>, <code>UPI_Digital</code>, <code>UPI_Mixed</code>, <code>StressBoredom_Spending_1to5</code>, and <code>total_midpoint</code> all contribute meaningfully. This tells us that beyond the obvious transport signal, behavioral patterns such as payment method, emotional spending, and spending volume do genuinely differentiate hostelers from non hostelers.</p>
+<p>The variable importance plot (<code>MeanDecreaseAccuracy</code>) shows <code>Transport_to_College</code> as the dominant predictor by a wide margin, which was expected: non hostelers almost universally spend on transport while hostelers do not. However, the second tier of predictors is more interesting. <code>allowance_midpoint</code>, <code>UPI_Digital</code>, <code>UPI_Mixed</code>, <code>StressBoredom_Spending_1to5</code>, and <code>total_midpoint</code> all contribute meaningfully. This tells us that beyond the obvious transport signal, behavioral patterns such as payment method, emotional spending, and spending volume do genuinely differentiate hostelers from non hostelers.</p>
 <p>One concern is that <code>Transport_to_College</code> is so strong a predictor that it is effectively a proxy rather than a behavioral inference. If a student simply marks “No” to transport, the model overwhelmingly predicts hosteler regardless of their other habits. This limits the depth of behavioral insight from Model 1.</p>
 </section>
 <section id="model-2-ran-out-of-money-classification-1" class="level2">
 <h2 class="anchored" data-anchor-id="model-2-ran-out-of-money-classification-1">Model 2: Ran Out of Money Classification</h2>
 <p><strong>Discussion:</strong></p>
-<p>Random Forest again outperformed Logistic Regression and was selected as the final model. The full model (mtry = 5, ntree = 500) achieved an OOB error rate of 29.81%. The reduced model (mtry = 2, 7 variables) improved this to 20.19%, a meaningful drop of ~8 percentage points.</p>
-<p>Looking at the row-wise prop.table on the test set, the full model correctly classified 69.57% of students who did not run out (No) and 78.26% of students who did run out (Yes). The reduced model correctly classified 56.52% of students who did not run out (No) and 82.61% of students who did run out (Yes). The reduced model trades some accuracy on the No class for a substantially better catch rate on the Yes class, which is exactly the right trade-off for this problem.</p>
+<p><em>Random Forest</em> again outperformed Logistic Regression and was selected as the final model. The full model (<code>mtry</code> = 5, <code>ntree</code> = 500) achieved an OOB error rate of <em>29.81%</em>. The reduced model (<code>mtry</code> = 2, 7 variables) improved this to <em>20.19%</em>, a meaningful drop of ~<em>9.62</em> percentage points.</p>
+<p>Looking at the row-wise prop.table on the test set, the full model correctly classified <em>69.57%</em> of students who did not run out (No) and <em>78.26%</em> of students who did run out (Yes). The reduced model correctly classified <em>56.52%</em> of students who did not run out (No) and <em>82.61%</em> of students who did run out (Yes). The reduced model trades some accuracy on the No class for a substantially better catch rate on the Yes class, which is exactly the right trade-off for this problem.</p>
 <p><strong>Precision and Recall:</strong></p>
 <p><strong>Full model:</strong> precision <strong>= 0.72</strong> and recall <strong>= 0.78</strong>.</p>
 <p><strong>Reduced model</strong>: precision = <strong>0.66</strong> and recall = <strong>0.83</strong></p>
-<p>The reduced model is the better choice for Model 2. Recall is the primary metric here, missing a student who will actually run out of money is more consequential than incorrectly flagging one who will not. The reduced model catches substantially more at-risk students (recall 0.83 vs 0.78) while the precision trade-off (0.72 → 0.66) is an acceptable cost. Unlike Model 1, where the full model was retained on the basis of higher recall, Model 2 presents the reverse: the reduced model outperforms the full model on the metric that matters most.”</p>
+<p>The reduced model is the better choice for Model 2. Recall is the primary metric here, missing a student who will actually run out of money is more consequential than incorrectly flagging one who will not. The reduced model catches substantially more at-risk students <em>(recall 0.83 vs 0.78)</em> while the precision trade-off <em>(0.72 → 0.66)</em> is an acceptable cost. Unlike Model 1, where the full model was retained on the basis of higher recall, Model 2 presents the reverse: the reduced model outperforms the full model on the metric that matters most.”</p>
 <p><strong>Critical Analysis:</strong></p>
 <p>The variable importance plot reveals the single most important finding of this project: <code>Fin_Stressed_Wk3</code> (feeling financially stressed by week 3) is the strongest predictor of running out of money by a significant margin, surpassing even <code>week1_proportion</code>. This makes intuitive sense: a student who is already stressed by week 3 is almost certainly on track to run out by month-end. It is also a self-reported early warning signal that could theoretically be used for real-time intervention.</p>
 <p><code>week1_proportion</code> also ranks among the top predictors, confirming that the feature engineering hypothesis is validated: front-loaded spending in week 1 genuinely predicts financial distress. However, the boxplot of <code>week1_proportion</code> by <code>Ran_Out_of_Money</code> (EDA Section 7c) tells a more nuanced story: the distributions for Yes and No are surprisingly similar. The medians are nearly identical, with only slightly more spread in the “Yes” group. This suggests <code>week1_proportion</code> is a contributing signal but not a decisive separator on its own; it works in combination with other behavioral variables, not in isolation.</p>
@@ -2446,23 +2453,23 @@ Actual    No   Yes
 <li><p>The dataset contains <strong>150 responses</strong> and <strong>26 variables</strong> from a primary student spending survey. After NA imputation with <code>na.roughfix()</code>, all 150 rows are retained for modeling.</p></li>
 <li><p>The <code>week1_proportion</code> feature was engineered by converting ordinal spending ranges to numeric midpoints and computing their ratio: <code>week1_midpoint / total_midpoint</code>. This produces a value between 0 and 1 representing the fraction of monthly budget consumed in the first week.</p></li>
 <li><p>The data was split <strong>70% training / 30% testing</strong> using <code>set.seed(041126)</code> with stratification on <code>Ran_Out_of_Money</code>. The test set contained 46 students. All EDA and cross-validation was conducted strictly on the training set to prevent data leakage.</p></li>
-<li><p><strong>5-Fold Stratified Repeated CV</strong> (K=5, repeated 3 times) was used for model selection and hyperparameter tuning. Random Forest outperformed Logistic Regression in CV for both models.</p></li>
-<li><p><strong>Model 1 (Hosteler):</strong> Full model OOB error 18.27% (mtry = 9); reduced model OOB error 16.35% (mtry = 3, 6 variables). <strong>Full model selected</strong> based on higher recall (0.70 vs 0.65). Precision: 0.84 (full) vs 0.83 (reduced).</p></li>
-<li><p><strong>Model 2 (Ran Out):</strong> Full model OOB error 29.81% (mtry = 5); reduced model OOB error 20.19% (mtry = 2, 7 variables). <strong>Reduced model selected</strong> based on higher recall (0.83 vs 0.78). Precision: 0.72 (full) vs 0.66 (reduced).</p></li>
+<li><p><strong>5-Fold Stratified Repeated Cross Validation:</strong> (K=5, repeated 3 times) was used for model selection and hyperparameter tuning. <em>Random Forest</em> outperformed <em>Logistic Regression</em> in Cross Validation for both models.</p></li>
+<li><p><strong>Model 1 (Hosteler):</strong> Full model OOB error <em>18.27%</em> (<code>mtry</code> = 9); reduced model OOB error <em>16.35%</em> (<code>mtry</code> = 3, 6 variables). <em>Full model selected</em> based on higher recall <em>(0.70 vs 0.65).</em> Precision: <em>0.84</em> (full) vs <em>0.83</em> (reduced).</p></li>
+<li><p><strong>Model 2 (Ran Out):</strong> Full model OOB error <em>29.81%</em> (<code>mtry</code> = 5); reduced model OOB error <em>20.19%</em> (<code>mtry</code> = 2, 7 variables). <em>Reduced model selected</em> based on higher recall (<em>0.83 vs 0.78)</em>. Precision: <em>0.72</em> (full) vs <em>0.66</em> (reduced).</p></li>
 </ol>
 </section>
 <section id="conclusions-and-new-findings" class="level2">
 <h2 class="anchored" data-anchor-id="conclusions-and-new-findings">Conclusions and New Findings</h2>
-<p><strong>1. Feeling financially stressed by week 3 is the single strongest predictor of running out of money.</strong> <code>Fin_Stressed_Wk3</code> ranked first in both MeanDecreaseAccuracy and MeanDecreaseGini for Model 2, outperforming even <code>week1_proportion</code>. A student who self-reports financial stress by week 3 is, almost definitionally, on track to run out of money by month-end. This is the most practically actionable finding: week 3 stress is a real-time early warning signal.</p>
-<p><strong>2. week1_proportion validates the feature engineering hypothesis, but is not a decisive separator on its own.</strong> The engineered feature ranks among the top predictors in Model 2, confirming it carries genuine predictive signal. However, the EDA boxplot shows nearly identical <code>week1_proportion</code> distributions for students who ran out and those who did not; the medians are nearly the same. This means <code>week1_proportion</code> works best in combination with emotional spending variables, not in isolation. It contributes, but does not dominate.</p>
-<p><strong>3. Model selection favored different complexity levels across the two problems.</strong> For Model 1 (Hosteler), the full model (mtry = 9, OOB 18.27%) is the stronger choice: recall held at 0.70 versus 0.65 for the reduced model, meaning fewer actual hostelers were missed, while precision remained virtually identical (0.84 vs 0.83). Since recall is the more important metric and the full model wins on it without sacrificing precision, the full model is selected. For Model 2 (Ran Out), the picture reverses: the reduced model (7 variables, mtry = 2, OOB 20.19%) substantially outperformed the full model (OOB 29.81%) on the metric that matters most, improving recall from 0.78 to 0.83, catching more at-risk students despite using fewer variables, at a modest precision cost (0.72 → 0.66). The consistent finding across both models is that reduced OOB error does not automatically translate to better test-set recall, what matters is which variables are retained.</p>
+<p><strong>1. Feeling financially stressed by week 3 is the single strongest predictor of running out of money.</strong> <code>Fin_Stressed_Wk3</code> ranked first in both <code>MeanDecreaseAccuracy</code> and <code>MeanDecreaseGini</code> for Model 2, outperforming even <code>week1_proportion</code>. A student who self-reports financial stress by week 3 is, almost definitionally, on track to run out of money by month-end. This is the most practically actionable finding: week 3 stress is a real-time early warning signal.</p>
+<p><strong>2.</strong> <strong><em>week1_proportion</em></strong> <strong>validates the feature engineering hypothesis, but is not a decisive separator on its own.</strong> The engineered feature ranks among the top predictors in Model 2, confirming it carries genuine predictive signal. However, the EDA boxplot shows nearly identical <code>week1_proportion</code> distributions for students who ran out and those who did not; the medians are nearly the same. This means <code>week1_proportion</code> works best in combination with emotional spending variables, not in isolation. It contributes, but does not dominate.</p>
+<p><strong>3. Model selection favored different complexity levels across the two problems.</strong> For Model 1 (Hosteler), the full model (<code>mtry</code> = 9, OOB <em>18.27%</em>) is the stronger choice: recall held at <em>0.70</em> versus <em>0.65</em> for the reduced model, meaning fewer actual hostelers were missed, while precision remained virtually identical <em>(0.84 vs 0.83)</em>. Since recall is the more important metric and the full model wins on it without sacrificing precision, the full model is selected. For Model 2 (Ran Out), the picture reverses: the reduced model (7 variables, <code>mtry</code> = 2, OOB <em>20.19%</em>) substantially outperformed the full model (OOB <em>29.81%</em>) on the metric that matters most, improving recall from <em>0.78</em> to <em>0.83</em>, catching more at-risk students despite using fewer variables, at a modest precision cost <em>(0.72 → 0.66)</em>. The consistent finding across both models is that reduced OOB error does not automatically translate to better test-set recall, what matters is which variables are retained.</p>
 <p><strong>4. Transport_to_College is overwhelmingly dominant in Model 1, which limits behavioral depth.</strong> While the model performs well, <code>Transport_to_College</code> is so strong a predictor that it functions as a near-direct proxy for hosteler status rather than a behavioral inference. The behavioral variables in the second tier (UPI payment method, stress spending, total spend midpoint, allowance) are genuinely informative, but the overall Model 1 prediction is largely a transport lookup.</p>
-<p><strong>5. Random Forest substantially outperformed Logistic Regression, validating the A2 to A3 upgrade.</strong> The A2 logistic regression returned no statistically significant predictors (<em>all p &gt; 0.05)</em> with 47 rows. With 150 rows and Random Forest’s ability to capture non-linear interactions between behavioral variables, both models produce meaningful predictions with reasonable accuracy. The Cross Validation model comparison formally demonstrates this improvement.</p>
+<p><strong>5. <em>Random Forest</em> substantially outperformed Logistic Regression, validating the A2 to A3 upgrade.</strong> The A2 project’s <em>Logistic Regression</em> returned no statistically significant predictors (<em>all p &gt; 0.05)</em> with 47 rows. With 150 rows and <em>Random Forest</em>’s ability to capture non-linear interactions between behavioral variables, both models produce meaningful predictions with reasonable accuracy. The Cross Validation model comparison formally demonstrates this improvement.</p>
 <p><strong>6. Class balance was near-perfect, making accuracy a reliable metric.</strong> The training set had 53 No and 51 Yes for <code>Ran_Out_of_Money</code>, and 48 No and 56 Yes for Hosteler.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<p>Student Spending Behavior Survey, primary survey data collected via Google Forms, April 2026. 150 responses across student communities at Srishti Manipal Institute and other institutions.</p>
+<p>Student Spending Behavior Survey, primary survey data collected via Google Forms, April 2026. 150 responses across student communities at <em>Srishti Manipal Institute of Art, Design and Technology</em> and other institutions.</p>
 <p><a href="https://docs.google.com/spreadsheets/d/1cHULxngeoIaMRJVolml95tHZ8d_YLqj_/edit?usp=sharing&amp;ouid=103313389527284628400&amp;rtpof=true&amp;sd=true">View the Survey Response Spreadsheet →</a></p>
 
 
