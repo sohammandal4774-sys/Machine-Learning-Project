@@ -196,9 +196,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="core-motivation-objective">Core Motivation &amp; Objective</h2>
 <p>Students frequently face financial stress, including running out of money mid-month, overspending early in the month, or struggling to distinguish between essential and impulsive expenditure. This project seeks to understand and model these behavioral patterns using machine learning, with the goal of identifying which spending habits most strongly predict financial distress.</p>
 <p>The dataset was collected through a primary survey distributed to students across institutions (150 responses), capturing 26 variables related to spending habits, allowance ranges, budgeting behavior, lifestyle choices, and payment patterns.</p>
-<p><strong>This analysis compares <em>Logistic Regression</em> and <em>Random Forest</em></strong> across two classification problems to tackle the following predictions:</p>
+<p><strong>This analysis compares Logistic Regression and Random Forest</strong> across two classification problems to tackle the following predictions:</p>
 <ol type="a">
-<li><strong>Model 1: Hosteler Classification:</strong> Can we predict whether a student is a hosteler or non-hosteler based on their spending behavior and lifestyle patterns? <em>Logistic Regression</em> and <em>Random Forest</em> are compared using <em>5-Fold Stratified Repeated,</em> and the better model is selected.</li>
+<li><strong>Model 1: Hosteler Classification:</strong> Can we predict whether a student is a hosteler or non-hosteler based on their spending behavior and lifestyle patterns? <em>Logistic Regression</em> and <em>Random Forest</em> are compared using <em>5-Fold Stratified Repeated Cross Validation,</em> and the better model is selected.</li>
 <li><strong>Model 2: Ran Out Classification:</strong> Can we predict whether a student will run out of money by month-end, using a newly engineered feature (<code>week1_proportion</code>, the proportion of monthly budget spent in the first week)? Again, <em>Logistic Regression</em> and <em>Random Forest</em> are compared.</li>
 </ol>
 <p><strong>Workflow:</strong></p>
@@ -2411,7 +2411,7 @@ Actual    No   Yes
 </section>
 <section id="analysis-and-comparison-of-full-and-reduced-model-2-using-precision-and-recall" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-and-comparison-of-full-and-reduced-model-2-using-precision-and-recall">Analysis and Comparison of Full and Reduced Model 2, Using Precision and Recall</h2>
-<p><strong>Full Model:</strong> The model correctly identified <em>78%</em> of actual students who ran out of money (recall = <em>0.78</em>), meaning <em>22%</em> of at-risk students were missed. Precision of <em>0.72</em> indicates that when a student was flagged as likely to run out of money, the prediction was correct 72% of the time.</p>
+<p><strong>Full Model:</strong> The model correctly identified <em>78%</em> of actual students who ran out of money (recall = <em>0.78</em>), meaning <em>22%</em> of at-risk students were missed. Precision of <em>0.72</em> indicates that when a student was flagged as likely to run out of money, the prediction was correct <em>72%</em> of the time.</p>
 <p><strong>Reduced Model:</strong> Trimming down to the 7 most important variables substantially improved recall to <em>0.83</em>, meaning the reduced model catches <em>83%</em> of at-risk students, 5 percentage points more than the full model. Precision fell to <em>0.66</em>, meaning slightly more false alarms, but the gain in recall more than compensates for this trade-off.</p>
 <p><strong>Comparison:</strong> The reduced model is the better choice for Model 2. Recall is the primary metric here, missing a student who will actually run out of money is more consequential than incorrectly flagging one who will not. The reduced model wins decisively on that basis (recall <em>0.83 vs 0.78</em>), catching more at-risk students despite using fewer variables. The precision trade-off (<em>0.72 → 0.66</em>) is the acceptable cost.</p>
 </section>

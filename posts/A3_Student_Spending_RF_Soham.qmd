@@ -16,9 +16,9 @@ Students frequently face financial stress, including running out of money mid-mo
 
 The dataset was collected through a primary survey distributed to students across institutions (150 responses), capturing 26 variables related to spending habits, allowance ranges, budgeting behavior, lifestyle choices, and payment patterns.
 
-**This analysis compares *Logistic Regression* and *Random Forest*** across two classification problems to tackle the following predictions:
+**This analysis compares Logistic Regression and Random Forest** across two classification problems to tackle the following predictions:
 
-a.  **Model 1: Hosteler Classification:** Can we predict whether a student is a hosteler or non-hosteler based on their spending behavior and lifestyle patterns? *Logistic Regression* and *Random Forest* are compared using *5-Fold Stratified Repeated,* and the better model is selected.
+a.  **Model 1: Hosteler Classification:** Can we predict whether a student is a hosteler or non-hosteler based on their spending behavior and lifestyle patterns? *Logistic Regression* and *Random Forest* are compared using *5-Fold Stratified Repeated Cross Validation,* and the better model is selected.
 b.  **Model 2: Ran Out Classification:** Can we predict whether a student will run out of money by month-end, using a newly engineered feature (`week1_proportion`, the proportion of monthly budget spent in the first week)? Again, *Logistic Regression* and *Random Forest* are compared.
 
 **Workflow:**
@@ -846,7 +846,7 @@ precision_2_red
 
 ## Analysis and Comparison of Full and Reduced Model 2, Using Precision and Recall
 
-**Full Model:** The model correctly identified *78%* of actual students who ran out of money (recall = *0.78*), meaning *22%* of at-risk students were missed. Precision of *0.72* indicates that when a student was flagged as likely to run out of money, the prediction was correct 72% of the time.
+**Full Model:** The model correctly identified *78%* of actual students who ran out of money (recall = *0.78*), meaning *22%* of at-risk students were missed. Precision of *0.72* indicates that when a student was flagged as likely to run out of money, the prediction was correct *72%* of the time.
 
 **Reduced Model:** Trimming down to the 7 most important variables substantially improved recall to *0.83*, meaning the reduced model catches *83%* of at-risk students, 5 percentage points more than the full model. Precision fell to *0.66*, meaning slightly more false alarms, but the gain in recall more than compensates for this trade-off.
 
